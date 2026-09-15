@@ -3,6 +3,10 @@ export type { Article } from '../types/article';
 import { importedArticles } from './importedArticles';
 import coverA1 from '../data/assets/coverA1.jpeg';
 import behindMediaCover from '../data/assets/Behind Media curtain cover.png';
+import  article11Hero from '../data/assets/one.jpeg';
+import studentsW from '../data/assets/studentsW.jpeg';
+import image4 from '../data/assets/article11.jpeg';
+import forthareB from '../data/assets/article11 2.jpeg';
 
 // Image assets — swap for local imports once files are added to src/assets/
 const ennife = "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=1400&h=800&fit=crop&auto=format";
@@ -1506,6 +1510,10 @@ export const seedArticles: Article[] = [
       "Zola Pinda is a South African journalist, Executive Principal, communications strategist and public-affairs writer with more than 20 years’ leadership experience across the South African justice system, government and institutional development. His professional work has included public administration, strategic communication, international relations, stakeholder engagement, institutional positioning and international business development. He has worked in senior government and public-sector environments, including roles involving national policy, government communication and international engagement. He holds a BA in Journalism from Rhodes University and an MA in Professional and Business Communication from La Salle University, Philadelphia. He writes on journalism, governance, politics, geopolitics, public institutions, history and development.",
 ],
   },
+///////////////////////////////////////////////////////////////
+///////                                                ////////
+///////             10                                  ///////
+///////////////////////////////////////////////////////////////
 
 
   {
@@ -1696,6 +1704,136 @@ export const seedArticles: Article[] = [
       "African Inheritance News Network (AINN)",
 
 
+    ],
+  },
+
+   {
+    id: "11",
+    slug: "fort-hare-registrar-dismissed-governance-test",
+    title: "Fort Hare’s Registrar Has Been Dismissed,The Governance Test Remains.",
+    excerpt:
+      "The latest leadership rupture is not the story by itself. The real question is whether Fort Hare can rebuild institutional trust through transparent systems, accountable leadership and a credible Vice-Chancellor appointment",
+    category: "GOVERNANCE",
+    author: "Zola Pinda",
+    publishedAt: "20:00 2026/09/15",
+    readingTime: "8 min read`",
+    featured: true,
+    image: studentsW,
+    content: [
+      "Fort Hare has reached another defining moment. The university’s Council has terminated the employment of its Registrar, Mr Njabulo Zuma, following a disciplinary process arising from irregularities concerning the appointment of two executive directors. According to the Council’s account, an independent external chairperson found that the evidence established gross misconduct on the balance of probabilities. That is a serious institutional decision. It should neither be sensationalised nor minimised. The dismissal is important because the Registrar is not simply another senior administrator. The office sits at the centre of the academic machinery that turns teaching into recognised qualifications, records students’ progress and preserves the documentary integrity of the institution. The finding should, however, be read alongside the earlier forensic investigation that preceded the disciplinary hearing. Reporting on the Morar Incorporated forensic report indicates that it found procedural irregularities in the appointments but no evidence of fraud, corruption or intentional misconduct. The disciplinary hearing was a separate process and applied the balance-of-probabilities standard in determining gross misconduct. Those findings are not identical, and responsible journalism should not collapse them into one.",
+      
+
+      {
+        type: "heading2",
+        value:"A dismissal that cannot be viewed in isolation",
+      },
+      
+      "The context is particularly important because Fort Hare is already operating under an unresolved leadership transition. Professor Sakhela Buhlungu was placed on precautionary suspension effective 31 March 2026 and was formally charged on 15 May with gross misconduct, insubordination and bringing the institution into disrepute. The disciplinary process remains ongoing. Dr Nthabi Taole-Mjimba, then Deputy Vice-Chancellor: Research, Partnerships and Innovation, was appointed Acting Vice-Chancellor and Principal to maintain continuity. Parliament’s Portfolio Committee on Higher Education and Training, chaired by Tebogo Letsie, publicly noted the suspension and wished the acting vice-chancellor well. At any university, the removal of a Registrar would deserve scrutiny. At Fort Hare, it arrives against a much larger backdrop: prolonged governance disputes, parliamentary concern, an active Special Investigating Unit investigation and a leadership transition that will culminate in the appointment of a new Vice-Chancellor.",
+
+      "The temptation in such circumstances is to turn every controversy into evidence of institutional collapse. That would be bad journalism. A governance crisis is not established merely because there are many allegations, disputes or interventions. Each matter must stand or fall on evidence. But the accumulation of governance failures, investigations and leadership decisions does create a legitimate public-interest question: are the systems now being put in place stronger than the systems that produced the present difficulties?",
+
+      {
+        type: "heading2",
+        value: "The Registrar’s office is bigger than the person who holds it",
+      },
+      
+      "Fort Hare itself describes the Registrar’s Office as a cornerstone of academic and administrative functions. Its responsibilities include admissions, academic records, examinations, graduations, institutional archiving and legal services. That makes the office inseparable from the university’s academic credibility. This is where the matter becomes bigger than one disciplinary finding. A university’s reputation is ultimately built on the reliability of its records, the integrity of its admissions, the credibility of its examinations and the trust attached to the qualifications it awards. When governance questions reach those systems, the public has a right to demand clarity without demanding predetermined conclusions.",
+      "The SIU investigation changes the stakes",
+      "The Special Investigating Unit has already demonstrated that its Fort Hare investigation is producing concrete consequences. Its August investigation statement recorded acknowledgements of debt totalling R3,334,808.30 in the student-accommodation matter and nine disciplinary referrals involving current and former officials. The SIU said its investigation includes procurement and contracting, maladministration in the Faculty of Management and Commerce, and serious misconduct in the Faculty of Law concerning the improper registration and admission of ineligible students. The distinction matters. An acknowledgement of debt, a disciplinary referral and a final finding are not the same thing. Nor should an ongoing investigation be treated as a conviction. Responsible journalism must keep those categories separate. The public interest is served not by declaring guilt prematurely, but by insisting that the investigation be completed, that findings be made public where lawful, and that established wrongdoing has consequences. The scale of the wider investigation is also significant. A report on the SIU’s 26 August 2026 parliamentary presentation recorded 252 criminal referrals across matters under investigation at Fort Hare. Separately, the SIU referred an accommodation contract to the Special Tribunal after its value increased from R8.7 million to R75.37 million; the unit is seeking to have the contract set aside and recover alleged excessive payments.",
+   
+      {
+        type: "image",
+        value: image4,
+        caption: "Agriculture remains part of Fort Hare’s practical, rural-development mission and academic identity. Image: University of Fort Hare, Faculty of Science & Agriculture. Exact student-farm photograph requested for final publication should be rights-cleared with UFH",
+      },
+
+      {
+        type: "heading2",
+        value: "The university must remain more than its governance crisis",
+      },
+      "This point is essential. Fort Hare is not only a Council chamber, a disciplinary hearing or an SIU file. It is a working university. Its Alice campus remains a centre for Agriculture, Science, Education and other disciplines, while its wider institutional footprint includes Bhisho and East London. The Faculty of Science and Agriculture explicitly places hands-on involvement and practical skills at the centre of its educational mission. That is why the visual language of this article matters. Students walking between lectures, agriculture and research work, and the historic campus itself tell a more complete story than a photograph of another boardroom. The institution must be held accountable precisely because it is worth preserving.",
+      
+      {
+        type: "heading2",
+        value: "Jansen’s warning and Fort Hare’s answer",
+      },
+
+      "On 23 August 2026, Professor Jonathan Jansen used a News24 opinion column to make sweeping claims about Fort Hare’s governance and alleged political capture. He recommended placing the university under administration for three years. Those are serious assertions, but they remain assertions unless supported by evidence. Fort Hare responded publicly on 27 August, rejecting Jansen’s characterisation. Its response was titled “Extraordinary Claims Demand Evidence” and argued that assertion cannot substitute for evidence. The university pointed to steps it said Council had taken around student accommodation and student governance, and objected to administration as an extraordinary intervention requiring law, evidence and due process. The journalistic responsibility is not to choose between Jansen and Fort Hare. It is to test both positions against the documentary record. Criticism of a public university is legitimate. So is the university’s right to answer it. Neither side is entitled to exemption from evidence. The record must decide.",
+
+      {
+        type: "heading2",
+        value: "The next Vice-Chancellor cannot be appointed as if nothing happened",
+      },
+
+      "Perhaps the most consequential question now is not who has left. It is who will lead Fort Hare next. Council’s recruitment process therefore carries an unusually heavy burden: it must identify an academic leader capable of restoring confidence while protecting institutional autonomy, public resources and academic standards. Council’s own communiqué of 15 September says it was satisfied that “due process, procedural fairness and accountability” had been observed in the Registrar’s disciplinary process. That standard should also inform the next major leadership decision. This does not mean Parliament, the Department or an outside body should appoint the Vice-Chancellor. University autonomy matters. Council’s statutory responsibilities matter. But transparency matters too. After years of governance controversy, the appointment must be capable of surviving scrutiny not only on the day it is announced, but months and years later.",
+      
+
+
+
+
+      {
+        type: "heading2",
+        value: "A practical safeguard: an independent, non-voting observer",
+      },
+
+      "The proposal is not without institutional precedent. In a 3 April 2026 letter to fellow Council members, Judith Favish and Kuselwa Marala raised concerns about changes to the Vice-Chancellor selection panel and revised recruitment procedures. They argued that the changes expanded political and stakeholder representation while reducing the role of academics and students, warning that this could politicise the process and weaken institutional autonomy. Their concerns were contested within Council, but they are relevant to the narrower question of how confidence in the recruitment process can be protected. One practical safeguard deserves serious consideration: an independent, non-voting observer for the Vice-Chancellor recruitment process. Such an observer would not nominate candidates, vote, select the successful candidate or interfere with Council’s statutory powers. The role would be narrower and more defensible: observe the process, monitor adherence to the approved framework, record material procedural deviations and provide an independent account of whether the process was conducted fairly and transparently. That is not a vote of no confidence in Fort Hare. It is a confidence-building mechanism. Where institutional trust has been damaged, an independently observed process can protect the university, the Council, the candidates and the eventual appointee from later claims that the process was manipulated. It also protects the taxpayer. Public universities operate with public resources and carry a public duty. Journalism should not wait for money to disappear before asking whether the systems designed to protect it are working. The responsible question is whether governance arrangements make abuse difficult, detection credible and accountability unavoidable.",
+      
+
+      {
+        type: "image",
+        value: forthareB,
+        caption: "The historic Alice campus remains the physical setting for Fort Hare’s next chapter. Image: University of Fort Hare. Rights/permission to be confirmed before publication",
+      },
+
+    {
+      type: "heading2",
+      value: "Institutional renewal must be measured by systems, not removals",
+    },
+    "Fort Hare’s history makes this moment particularly consequential. Founded in 1916, it became one of Africa’s most important centres of higher education and produced generations of political, intellectual and professional leaders. Its significance extends far beyond Alice.",
+    "But history cannot be a shield against accountability. Nor should current difficulties be allowed to erase what the university continues to do: teach, conduct research, produce graduates and serve communities. The right response is neither romanticism nor demolition. It is disciplined renewal.",       
+    "That renewal requires evidence, transparent processes and consequences where wrongdoing is established. It also requires fairness to those who are accused, because institutional justice cannot be built by abandoning due process. The dismissal of the Registrar is therefore not the end of the Fort Hare story. It is another test of whether the institution can turn a governance crisis into a governance reset.",
+    "The SIU must complete its work. Parliament must continue its oversight. Council must exercise its responsibilities carefully. Management must account for its decisions. And the next Vice-Chancellor appointment must leave no reasonable basis for the public to doubt the integrity of the process.",
+    "Fort Hare does not need another political battle. It needs institutional confidence founded on evidence, law, academic integrity and transparent governance. The real measure of this moment will not be how many people are removed from office. It will be whether the systems that remain are strong enough to ensure that the university becomes more accountable, more transparent and more difficult for anyone to capture or misuse.",
+
+      
+    {
+      type: "heading2",
+      value: "The test is no longer who leaves. The test is whether Fort Hare becomes stronger than the people who pass through it. That is what institutional renewal means.",
+    },
+
+      {
+        type: "heading2",
+        value: "ABOUT THE AUTHOR",
+      },
+
+      {
+        type: "image",
+        value: Zola,
+        alt: "Zola Pinda",
+      },
+      "Zola Pinda is a South African journalist, Executive Principal, communications strategist and public-affairs writer with more than 20 years’ leadership experience across the South African justice system, government and institutional development. His professional work has included public administration, strategic communication, international relations, stakeholder engagement, institutional positioning and international business development. He has worked in senior government and public-sector environments, including roles involving national policy, government communication and international engagement. He holds a BA in Journalism from Rhodes University and an MA in Professional and Business Communication from La Salle University, Philadelphia. He writes on journalism, governance, politics, geopolitics, public institutions, history and development.",
+
+      {
+        type: "heading2", 
+        value:"Photo research note",
+      },
+
+
+     " The visual selection has been reviewed against the article’s historical geography and themes. The Manona head-and-shoulders portrait has deliberately been excluded from this edition. Priority archival references include Rhodes University’s Cory Library records on Glenmore and Tyefu, together with verified Peddie and Healdtown heritage imagery. Publication rights should be confirmed with the relevant rights holders before external publication. ",
+      
+      {
+        type: "heading2", 
+        value:"Editors note",
+      },
+
+      "This article forms part of AHNN's commitment to recovering African intellectual, historical and community records through serious, evidence-based journalism. Where archival, institutional or family material is available, AHNN seeks to engage primary sources while maintaining independent editorial responsibility. The purpose is not simply to remember individuals, but to understand the ideas, institutions and communities through which their contributions acquired meaning. ",
+
+      "Zola Pinda",
+      "Founder & Chairman",
+      "African Inheritance News Network (AINN)",
+    
+    
+   
     ],
   },
 
