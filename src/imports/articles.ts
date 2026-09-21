@@ -7,6 +7,8 @@ import  article11Hero from '../data/assets/one.jpeg';
 import studentsW from '../data/assets/studentsW.jpeg';
 import image4 from '../data/assets/article11.jpeg';
 import forthareB from '../data/assets/article11 2.jpeg';
+import { url } from 'inspector';
+import ZolaP  from '../data/assets/zola_pinda_author_photo.jpg';
 
 // Image assets — swap for local imports once files are added to src/assets/
 const ennife = "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=1400&h=800&fit=crop&auto=format";
@@ -1837,8 +1839,238 @@ export const seedArticles: Article[] = [
     ],
   },
 
+   {
+  id: "12",
+  slug: "the-whistleblowers-other-record",
+  title: "The Whistleblower's Other Record",
+  excerpt:
+    "Mcebisi Jonas is rightly honoured for refusing the Gupta presidency. But did he change the Eastern Cape's economy — and does he now open MTN's doors to the black entrepreneurs who knock?",
+  category: "Investigations",
+  author: "Zola Pinda",
+  publishedAt: "2026-09-20",
+  readingTime: "13 min read",
+  featured: true,
+  image: "https://www.newyorkvoicenews.com/wp-content/uploads/2025/04/Mcebisi-Jonas_announcement-photo-750x375.png",
+  content: [
+    {
+      type: "paragraph",
+      content:
+        "A man who built the province's development institutions, ran its economy for five years, and now chairs one of Africa's largest companies. The question his own standard demands: change, or only the diagnosis of it?",
+    },
+    {
+      type: "image",
+      value:  "https://cdn.briefly.co.za/images/720/324278b00b7bbac7.webp?v=1",
+      alt: "Mcebisi Jonas, Independent Non-Executive Chairman, MTN Group",
+      caption: "Mcebisi Jonas, Independent Non-Executive Chairman, MTN Group, Source: briefly.co.za" , 
+    },
+    {
+      type: "paragraph",
+      content:
+        "There is a version of Mcebisi Jonas that the country knows well. It is the version of the whistleblower: the Deputy Minister of Finance who, in 2016, told South Africa that the Gupta brothers had offered him the post of Finance Minister under a captured presidency, and who was sacked by Jacob Zuma in March 2017 for the telling. That version is true, and it earned him a permanent place in the story of the republic's defence against state capture. He is rightly honoured for it.",
+    },
+    {
+      type: "paragraph",
+      content:
+        "There is another version, less told. It is the version of the man who, for five years, held the economic portfolio of the Eastern Cape — first as MEC for Finance, then as MEC for Economic Development, Environmental Affairs and Tourism — and who, before that, built the very institutions the province still relies on to attract investment. And it is the version of the man who, since December 2019, has chaired MTN Group, one of Africa's largest companies.",
+    },
+    {
+      type: "paragraph",
+      content:
+        "The question this article asks is the one a whistleblower of all people should welcome: did that record change the Eastern Cape, or did it only describe its problems? And now that he chairs MTN, does he open the doors of a continental giant to the black entrepreneurs who come knocking? It does not answer the questions for him. It puts the evidence on the table.",
+    },
 
- 
+    { type: "heading2", value: "The man, and the institutions he built" },
+    {
+      type: "paragraph",
+      content:
+        "Jonas was born in 1960 in Uitenhage, an activist from the age of fourteen — Black Consciousness, the Azanian Students Organisation, the United Democratic Front structures in the Eastern Cape, then exile and military training for Umkhonto weSizwe in Angola and Uganda. He came home to help build the ANC and SACP structures of the new province, and the province, almost as soon as it existed, began to deploy him to build its economic institutions.",
+    },
+    {
+      type: "paragraph",
+      content:
+        "He was the founding chief executive of the Eastern Cape Socio-Economic Consultative Council (ECSECC), then chief executive of the Centre for Investment and Marketing of the Eastern Cape — the body whose investment-promotion agenda produced the Eastern Cape Development Corporation, the Coega Industrial Development Zone and the East London Industrial Development Zone. As chief executive of the ECDC itself, between 2000 and 2005, he amalgamated the old Transkei and Ciskei development corporations into a single provincial development finance institution. The province's three flagship economic platforms — Coega, the ELIDZ, the ECDC — bear his fingerprints. He can point to institution-building. That is the foundation, and it is real.",
+    },
+
+    { type: "heading2", value: "The pillars before his tenure" },
+    {
+      type: "paragraph",
+      content:
+        "The Eastern Cape's economy has long rested on a small set of pillars: automotive manufacturing — Mercedes-Benz in East London, Volkswagen in Uitenhage, General Motors (now Isuzu) in Port Elizabeth — agriculture, the two industrial development zones, and government services. It is, in Jonas's own words, \"essentially an automotive province.\" In 2004, manufacturing was 17 per cent of provincial output; the province contributed about 8.3 per cent of national GDP in 1996, a share already falling.",
+    },
+    {
+      type: "paragraph",
+      content:
+        "When Jonas became MEC in May 2009, he inherited a province in crisis. The 2008/09 global financial collapse had hit the auto-dependent Eastern Cape harder than most: new vehicle sales and exports dropped by roughly thirty per cent, and a province with little buffer outside automotive had almost none to absorb the shock. Stabilising what was there was the first task. Transforming it was the harder one.",
+    },
+
+    { type: "heading2", value: "The MEC tenure — what the record shows" },
+    {
+      type: "paragraph",
+      content:
+        "Jonas was appointed MEC for Finance in May 2009. In a November 2010 reshuffle, Premier Noxolo Kiviet removed the finance portfolio from his brief and handed it to Thandile Masualle; Jonas continued as MEC for Economic Development, Environmental Affairs and Tourism until the 2014 election. For five years, then, he held the province's economic levers.",
+    },
+    {
+      type: "paragraph",
+      content:
+        "His own budget speeches tell the story of what was done. A R50 million co-operative fund in 2009/10; a consolidation of SMME support; the re-engineering of the Local Economic Development Fund after an in-house audit found it had generated \"limited sustainable activity,\" with the money transferred to the ECDC; the Imvaba Co-operatives Fund, which put R32 million into 46 co-operatives and recorded some 1,255 jobs; renewable-energy plans, a Provincial Energy Summit, solar PV proposals at the IDZs; tough negotiations to keep the automotive plants in the province. The departmental budget he tabled for 2012/13 was R936 million.",
+    },
+    {
+      type: "paragraph",
+      content:
+        "There is candour in the record. The admission that the LED Fund had produced \"limited sustainable activity\" is the kind of honesty a whistleblower might be expected to offer. But candour about a fund that did not work is not the same as a fund that did.",
+    },
+
+    { type: "heading2", value: "Did the province get better?" },
+    {
+      type: "paragraph",
+      content:
+        "On the measure that matters most — whether the structural economy moved — the answer is that it did not. Under Jonas's watch, the Eastern Cape's share of national GDP continued to fall, from about 7.5 per cent in 2011 on a declining trend that has still not reversed. Provincial growth averaged 1.4 per cent a year between 2011 and 2014, slower than the national average. Manufacturing — the province's industrial backbone — contracted by 2 per cent over the same period, and its share of provincial output fell from 17 per cent in 2004 to 11 per cent a decade later. Unemployment, already among the highest in the country, rose over the decade, the labour absorption rate falling from 32.2 per cent in 2010 to 28.5 per cent in 2021.",
+    },
+    {
+      type: "blockquote",
+      value:
+        "\"The Eastern Cape is essentially an automotive province,\" Jonas said in 2025 — the same diagnosis he offered as MEC in 2009. A diagnosis repeated sixteen years later is, by definition, a diagnosis that did not become a cure.",
+    },
+    {
+      type: "paragraph",
+      content:
+        "The pillars are the same before his tenure and after it: automotive, agriculture, the IDZs, government services. No new industry materialised on his watch that can be pointed to as a new business venture — no agro-processing powerhouse, no commercialised agricultural giant, no diversification of the industrial base he would later say the province so badly needed. The programmes were run. The boxes were ticked. The province did not move.",
+    },
+
+    { type: "heading2", value: "Change, or ticking the boxes" },
+    {
+      type: "paragraph",
+      content:
+        "In September 2025, Jonas stood up to spell out his vision for the Eastern Cape economy. The province, he said, must fix its failing metros — \"a state of perpetual decay\" — diversify its industrial base, build new towns, retain the automotive sector, and pull national state-owned enterprise investment into the province. It was a serious diagnosis, delivered by a serious man. It was also the diagnosis he had delivered as MEC.",
+    },
+    {
+      type: "paragraph",
+      content:
+        "There is a pattern in Jonas's public life that the record bears out: he is an exceptionally eloquent diagnostician of the Eastern Cape's structural disease, and a man of unimpeachable integrity in describing it. What the data does not show is that the disease was cured on his watch. Stabilising a province in crisis — keeping Mercedes-Benz and the auto value chain in place through the 2008/09 collapse — is not nothing. But it is not transformation. The honest reading is that Jonas diagnosed more than he delivered, and that the boxes he ticked — co-op funds, energy summits, re-engineered funds — did not add up to a province that looked different when he left office than when he entered it.",
+    },
+
+    { type: "heading2", value: "At MTN's doors" },
+    {
+      type: "paragraph",
+      content:
+        "Since 15 December 2019, Jonas has chaired MTN Group. Under his chairmanship, MTN has sustained a Level 1 Broad-Based Black Economic Empowerment rating for six consecutive years. In 2025 the group spent roughly R20.4 billion with black-owned suppliers — R8.8 billion with suppliers at least 51 per cent black-owned, and R11.6 billion with suppliers at least 30 per cent black-women-owned. Its MTN Xlerator enterprise and supplier development programme has set targets to grow black-owned suppliers, black women-owned suppliers, qualifying small enterprises and black-owned network operators, and to reshape the ownership of its Y'ello stores to mirror the country's demographics. Measured procurement spend rose from about R26 billion in 2018 to over R44 billion. At aggregate scale, the numbers are large.",
+    },
+    {
+      type: "paragraph",
+      content:
+        "They are also aggregate. The public record shows MTN's empowerment as a programme — billions in procurement, hundreds of suppliers, a scorecard — not as a story of named black entrepreneurs who reached MTN's door because Jonas personally opened it. That is consistent with a philosophy Jonas has stated repeatedly: that the country needs entrepreneurs \"who grow wealth through innovation, rather than political patronage.\" It is also consistent with a record in which no specific name can be pointed to.",
+    },
+    {
+      type: "blockquote",
+      value:
+        "Jonas has argued for entrepreneurs who grow wealth through innovation, not patronage. The absence of a named entrepreneur at MTN's door may be the philosophy in practice — or it may be a door that, six years into his chairmanship, has not visibly opened for one.",
+    },
+    {
+      type: "paragraph",
+      content:
+        "And the flagship ownership scheme carries its own finding. The B-BBEE Commission investigated the MTN Zakhele-Futhi scheme and found it \"inconsistent with the objectives of the B-BBEE Act\" — that restrictions on the black shareholders were at odds with the Codes of Good Practice, denying them effective control, participation and economic benefit. MTN cooperated, denied fronting, and accepted remedial recommendations. But the scheme is the company's headline empowerment transaction, and the commission's finding is on the record.",
+    },
+
+    { type: "heading2", value: "The honest test" },
+    {
+      type: "paragraph",
+      content:
+        "There are things this article will not do. It will not make the Eastern Cape's structural failure a personal failing of Mcebisi Jonas: the global financial crisis, national policy, and decades of underdevelopment all shaped the province he ran. It will not erase what he built: the ECDC, Coega, the ELIDZ are real institutions, and they are his. And it will not turn MTN's Level 1 BEE rating into a failure — the aggregate procurement and supplier-development record is genuinely large.",
+    },
+    {
+      type: "paragraph",
+      content:
+        "But the standard Jonas set for others is the standard his own record must meet. As Deputy Minister he spoke of state institutions \"driven by ethical and professional conduct, as opposed to servicing patronage interests,\" and of an economy that needed entrepreneurs who build on innovation rather than connection. As MEC, the economy he was responsible for did not transform: the pillars stood, the share fell, the jobs did not come. As MTN chairman, the empowerment is at scale but the ownership scheme drew a commission finding, and the door that black entrepreneurs knock on has not, in public, opened to a name.",
+    },
+    {
+      type: "paragraph",
+      content:
+        "The whistleblower's other record is the record of a man who diagnoses the disease with rare clarity and builds the institutions to treat it — and whose province, when he left office, looked much as it did when he entered. Whether the bridge he describes, in 2025 as in 2009, gets built under his hand or only under his voice is the question the Eastern Cape still waits to have answered. The diagnosis is not in doubt. The cure is.",
+    },
+
+    { type: "heading2", value: "Grandson Editorial Gate — Assessment" },
+    {
+      type: "paragraph",
+      content:
+        "GREEN — Jonas biographical record: born 1960 Uitenhage; activist (BC/Azaso/UDF/MK exile Angola & Uganda); BA History & Sociology (Vista), HDE (Rhodes) (gov.za; UCT News; Wikipedia). Founding CEO ECSECC (1997-99); CEO CIMEC (1999-2000) — established ECDC, Coega IDZ, ELIDZ; CEO ECDC (2000-05) amalgamating Transkei/Ciskei dev corps (gov.za; UCT News). MEC for Finance May 2009; finance portfolio removed Nov 2010 reshuffle (given to Masualle); MEC Economic Dev/Env Affairs/Tourism to May 2014 (Wikipedia; gov.za). Deputy Minister of Finance May 2014 – March 2017; Gupta whistleblower; sacked by Zuma 31 March 2017 (Wikipedia; News24). Presidential Investment Envoy April 2018; MTN independent non-exec director 1 June 2018; Chairman-designate May 2019; Chairman 15 Dec 2019, succeeding Phuthuma Nhleko (MTN; News24; Bloomberg). MEC tenure: R50m co-op fund 2009/10; LED Fund audit \"limited sustainable activity\" re-engineered to ECDC; Imvaba Co-ops Fund R32m to 46 co-ops, 1,255 jobs; dept budget R936m 2012/13; ECDC allocation R183.2m (gov.za budget speeches 2009/10, 2012/13, 2013/14). EC economic data: GDP share 8.3% (1996) → 7.5% (2011), declining since 2011; growth 1.4%/yr 2011-14; manufacturing -2% 2011-14, share 17% (2004) → 11% (2014); absorption 32.2% (2010) → 28.5% (2021); unemployment 27% (2010) → 40% (2023); vehicle sales/exports -30% 2008/09 (TIPS Provincial Reviews 2016/2022/2024; StatsSA; ECDC). MTN BEE: Level 1 six consecutive years (Group)/seven (MTN SA); 2025 procurement R8.8bn 51% black-owned + R11.6bn 30% black-women-owned, ~R20.4bn total; MTN Xlerator targets; measured procurement R26bn (2018) → R44bn+ (MTN; Engineering News; TechAfrica News). Jonas 2025 EC diagnosis: failing metros \"perpetual decay\", diversify industrial base, build new towns, retain automotive, SOE investment (Daily Maverick 21 Sep 2025; News24 19 Sep 2025). Jonas \"innovation not patronage\" / \"ethical and professional conduct\" (BusinessDay 30 Jun 2023; Daily Maverick 6 Apr 2017).",
+    },
+    {
+      type: "paragraph",
+      content:
+        "AMBER — The B-BBEE Commission finding that the MTN Zakhele-Futhi scheme was \"inconsistent with the objectives of the B-BBEE Act\" is on the record; MTN cooperated, denied fronting, and accepted remedial recommendations — it is not a court finding of fronting and the scheme remains in operation (extended to Nov 2027). The claim that Jonas \"stabilised the auto sector\" rests on his own account of tough negotiations; not independently verified as his sole doing. The Eastern Cape's economic outcomes reflect the global financial crisis, national policy and structural factors, not solely Jonas's tenure. The absence of named black entrepreneurs at MTN's door is an absence of public record, not evidence of absence — it may reflect a deliberate philosophy of systemic rather than personal patronage. The \"ticking the boxes\" characterisation is an editorial judgement grounded in the data, not a finding of personal negligence.",
+    },
+    {
+      type: "paragraph",
+      content:
+        "RED — That the Eastern Cape's structural failure is solely or personally Mcebisi Jonas's (global, national and historical factors materially shaped it). That he did nothing as MEC (he built institutions earlier and stabilised the auto sector in crisis). That the Gupta whistleblower account is anything other than established fact (it is). That MTN's BEE record is a failure (it is Level 1 at aggregate scale). That Jonas personally blocked or excluded black entrepreneurs at MTN (no evidence). That the MTN Zakhele-Futhi scheme is a fronting scheme (the Commission did not find fronting; MTN denied it). That any specific named entrepreneur was turned away from MTN (no evidence).",
+    },
+
+    { type: "heading2", value: "About the Africa Heritage News Network" },
+    {
+      type: "paragraph",
+      content:
+        "The Africa Heritage News Network is South Africa's only black-owned media house. The stories that get told — and the ones that do not — are too often decided by people who do not come from where we come from, or carry the questions we carry. AHNN exists to change that. Its work rests on four objectives:",
+    },
+    {
+      type: "paragraph",
+      content: "• Serious journalism — evidence-based, accountable, written to a global standard.",
+    },
+    {
+      type: "paragraph",
+      content:
+        "• Historical memory — the unfinished business of the liberation struggle: the disappeared, the silenced, the unburied.",
+    },
+    {
+      type: "paragraph",
+      content:
+        "• Public-interest analysis — the Eastern Cape and the wider African context, brought into the national and continental conversation.",
+    },
+    {
+      type: "paragraph",
+      content:
+        "• Where scholarship meets journalism — the discipline of the fieldworker meets the reach of the writer.",
+    },
+    {
+      type: "paragraph",
+      content: "This article is what those objectives look like in practice.",
+    },
+
+
+
+
+
+    {
+      type: "image",
+      value: ZolaP,
+    },
+
+    { type: "heading2", value: "About the author" },
+    {
+      type: "paragraph",
+      content:
+        "Zola Pinda — Founder & Executive Chairman, Africa Heritage News Network. Founding Member & CEO, African Mnotho. BA Journalism, Rhodes University. MA Professional and Business Communication, La Salle University, Philadelphia. Director of Communication, NPA/DSO (Scorpions), 1999–2003.",
+    },
+    {
+      type: "paragraph",
+      content:
+        "Disclosure: the author is a Rhodes University contemporary of comrades who served in the Eastern Cape administration during the period covered. This article is based on the documentary and public record — budget speeches, economic data, MTN reports and the B-BBEE Commission finding — not on personal familiarity, and the subject is afforded the same evidentiary standard applied throughout.",
+    },
+
+    { type: "heading2", value: "AHNN — Africa Heritage News Network" },
+    {
+      type: "paragraph",
+      content:
+        "Amplifying African Voices. Preserving African Heritage. Telling the Stories That Matter.",
+    },
+    {
+      type: "paragraph",
+      content: "© 2026 AHNN — Africa Heritage News Network. All rights reserved.",
+    },
+  ],
+
+
+
+},
 
 ];
 
