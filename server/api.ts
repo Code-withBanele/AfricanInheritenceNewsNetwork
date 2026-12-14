@@ -91,7 +91,13 @@ export function createApi(config: Config, directus: Directus, content: Content) 
   // ── Reading ──────────────────────────────────────────────────────────────
   api.get("/health", async (c) => {
     c.header("Cache-Control", "no-store");
-    await directus.items("categories", { fields: ["id"], limit: 1 }, { fresh: true });
+    try {
+      await directus.items("categories", { fields: ["id"], limit: 1 }, { fresh: true });
+    } catch (error) {
+      if (!(error instanceof CmsUnavailableError)) throw error;
+      console.error(error.message);
+      return c.json({ status: "unavailable", reason: error.reason }, 503);
+    }
     return c.json({ status: "ok" });
   });
   api.get("/site", async (c) => c.json({ data: await content.getSite() }));
@@ -136,7 +142,7 @@ export function createApi(config: Config, directus: Directus, content: Content) 
     const type = file.headers.get("Content-Type") ?? "";
     if (!file.ok || !type.startsWith("image/")) {
       await file.body?.cancel();
-      if (file.status >= 500) throw new CmsUnavailableError(`Directus answered ${file.status} for an image.`);
+      if (file.status >= 500) throw new CmsUnavailableError(`Directus answered ${file.status} for an image.`, "cms_error");
       return notFound(c);
     }
     return new Response(file.body, {

@@ -98,6 +98,27 @@ test("the site stays up when the CMS is down", async () => {
   assert.equal((await app.request("/")).status, 503);
 });
 
+test("a CMS address without https:// still works", async () => {
+  const app = createApp({ env: { DIRECTUS_URL: "cms.test/", DIRECTUS_TOKEN: "cms-token" }, loadShell: async () => "" });
+  assert.equal((await app.request("/api/v1/health")).status, 200);
+  assert.equal(requests[0]?.url.origin, "https://cms.test");
+});
+
+test("the health check names the setting that is wrong", async () => {
+  const reasonFor = async (env: Record<string, string>) => {
+    const response = await createApp({ env, loadShell: async () => "" }).request("/api/v1/health");
+    assert.equal(response.status, 503);
+    return ((await response.json()) as { reason: string }).reason;
+  };
+  const env = { DIRECTUS_URL: "https://cms.test", DIRECTUS_TOKEN: "cms-token" };
+  assert.equal(await reasonFor({ DIRECTUS_TOKEN: "cms-token" }), "url_missing");
+  assert.equal(await reasonFor({ DIRECTUS_URL: "https://cms.test" }), "token_missing");
+  online = false;
+  assert.equal(await reasonFor(env), "unreachable");
+  globalThis.fetch = (async () => Response.json({}, { status: 401 })) as typeof fetch;
+  assert.equal(await reasonFor(env), "token_rejected");
+});
+
 test("bad image and paging requests are refused", async () => {
   const app = createTestApp();
   assert.equal((await app.request("/api/v1/media/not-an-id")).status, 404);

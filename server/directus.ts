@@ -5,9 +5,21 @@ const STALE_MS = 24 * 60 * 60_000;
 const TIMEOUT_MS = 10_000;
 const MAX_ENTRIES = 500;
 
+/** Why the CMS could not answer. Safe to show: it never includes a setting's value. */
+export type CmsFailure = "url_missing" | "token_missing" | "token_rejected" | "unreachable" | "cms_error";
+
 export class CmsUnavailableError extends Error {
   override name = "CmsUnavailableError";
+  constructor(
+    message: string,
+    readonly reason: CmsFailure,
+    options?: ErrorOptions,
+  ) {
+    super(message, options);
+  }
 }
+
+const failureOf = (status: number): CmsFailure => (status === 401 || status === 403 ? "token_rejected" : "cms_error");
 
 export interface Query {
   fields?: string[];
@@ -46,9 +58,8 @@ export function createDirectus(config: Config) {
   const cache = new Map<string, { at: number; value: Promise<Envelope<unknown>> }>();
 
   async function send(path: string, init: RequestInit = {}): Promise<Response> {
-    if (!config.directusUrl || !config.directusToken) {
-      throw new CmsUnavailableError("DIRECTUS_URL and DIRECTUS_TOKEN are not set.");
-    }
+    if (!config.directusUrl) throw new CmsUnavailableError("DIRECTUS_URL is not set.", "url_missing");
+    if (!config.directusToken) throw new CmsUnavailableError("DIRECTUS_TOKEN is not set.", "token_missing");
     let response: Response;
     try {
       response = await fetch(config.directusUrl + path, {
@@ -57,14 +68,16 @@ export function createDirectus(config: Config) {
         signal: AbortSignal.timeout(TIMEOUT_MS),
       });
     } catch (cause) {
-      throw new CmsUnavailableError("Directus could not be reached.", { cause });
+      throw new CmsUnavailableError("Directus could not be reached.", "unreachable", { cause });
     }
     return response;
   }
 
   async function readJson(path: string): Promise<Envelope<unknown>> {
     const response = await send(path);
-    if (!response.ok) throw new CmsUnavailableError(`Directus answered ${response.status} for ${path.split("?")[0]}`);
+    if (!response.ok) {
+      throw new CmsUnavailableError(`Directus answered ${response.status} for ${path.split("?")[0]}`, failureOf(response.status));
+    }
     return (await response.json()) as Envelope<unknown>;
   }
 
@@ -104,7 +117,9 @@ export function createDirectus(config: Config) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(item),
       });
-      if (!response.ok) throw new CmsUnavailableError(`Directus answered ${response.status} when saving to ${collection}`);
+      if (!response.ok) {
+        throw new CmsUnavailableError(`Directus answered ${response.status} when saving to ${collection}`, failureOf(response.status));
+      }
     },
     asset: (id: string, width: number) =>
       send(`/assets/${id}?width=${width}&quality=80&format=webp&withoutEnlargement=true`),
