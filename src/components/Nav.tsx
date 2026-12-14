@@ -4,7 +4,6 @@ import { formatDay } from "@/lib/format";
 import { useSite } from "@/lib/hooks";
 import DisplayPreferences, { useDisplayPreferences } from "./DisplayPreferences";
 import NavigationItem from "./NavigationItem";
-import SiteLogo from "./SiteLogo";
 
 type Panel = "menu" | "search" | null;
 
@@ -116,10 +115,7 @@ export default function Nav() {
       {/* Desktop masthead. Scrolls away, leaving the section bar. */}
       <div className="hidden lg:block">
         <div className="page-container grid grid-cols-[1fr_auto_1fr] items-center gap-8 py-5">
-          <div className="flex items-center gap-4">
-            <Link to="/" tabIndex={-1} aria-hidden="true"><SiteLogo className={isHome ? "h-14 w-auto max-w-none" : "h-11 w-auto max-w-none"} /></Link>
-            <p className="text-xs font-sans font-semibold text-ink leading-snug text-balance">{formatDay()}</p>
-          </div>
+          <p className="text-xs font-sans font-semibold text-ink leading-snug text-balance">{formatDay()}</p>
           <Link
             to="/"
             className={`font-serif font-semibold tracking-[-0.025em] text-ink leading-none text-center ${isHome ? "text-[2.4rem] xl:text-[3.1rem]" : "text-3xl"}`}
