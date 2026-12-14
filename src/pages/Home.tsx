@@ -1,213 +1,180 @@
-import { useEffect, useRef } from "react";
-import { Link } from "react-router";
-import { articles, series, getCategories } from "@/data/content";
-import { seedArticles } from "@/imports/articles";
+import type { ReactNode } from "react";
+import { Link, useLoaderData } from "react-router";
+import CmsImage from "@/components/CmsImage";
+import StoryCard from "@/components/StoryCard";
+import { byline } from "@/lib/format";
+import { usePageTitle, useSite } from "@/lib/hooks";
+import type { ArticleSummary, Homepage, Image } from "@/types/api";
 
-function formatDate(iso: string) {
-  return new Date(iso).toLocaleDateString("en-ZA", { day: "numeric", month: "long", year: "numeric" });
+type Hero = NonNullable<Homepage["hero"]>;
+type Rail = NonNullable<Homepage["recent"]>;
+
+function SectionHeading({ children }: { children: ReactNode }) {
+  return <h2 className="text-ink text-[13px] font-bold font-sans mb-4">{children}</h2>;
+}
+
+interface LeadDetails {
+  to: string;
+  label: string;
+  title: string;
+  summary: string;
+  image: Image | null;
+  details: string;
+}
+
+function describeLead(hero: Hero): LeadDetails {
+  if (hero.type === "series") {
+    const { series, label } = hero;
+    return { to: series.path, label: label || "Series", title: series.title, summary: series.description, image: series.image, details: `${series.parts.length} parts` };
+  }
+  const { article, label } = hero;
+  return {
+    to: article.path,
+    label: label || article.category?.name || "",
+    title: article.title,
+    summary: article.excerpt || article.subtitle,
+    image: article.image,
+    details: byline(article),
+  };
+}
+
+function Lead({ hero }: { hero: Hero }) {
+  const { to, label, title, summary, image, details } = describeLead(hero);
+  return (
+    <Link to={to} className="group grid md:grid-cols-[5fr_7fr] gap-x-8 gap-y-5">
+      {image && (
+        <div className="md:order-2 overflow-hidden bg-placeholder aspect-[3/2] self-start">
+          <CmsImage image={image} sizes="(min-width: 1024px) 40vw, 100vw" priority className="w-full h-full object-cover" />
+        </div>
+      )}
+      <div className={image ? "" : "md:col-span-2"}>
+        {label && <p className="text-accent text-xs font-semibold font-sans mb-2">{label}</p>}
+        <h1 className="font-serif font-semibold text-ink text-[2.1rem] md:text-4xl xl:text-[2.75rem] leading-[1.04] tracking-[-0.022em] text-balance transition-colors duration-150 group-hover:text-muted">
+          {title}
+        </h1>
+        {summary && <p className="font-serif text-soft text-lg leading-[1.4] mt-4 line-clamp-6">{summary}</p>}
+        <p className="text-faint text-xs font-sans mt-4">{details}</p>
+      </div>
+    </Link>
+  );
+}
+
+function FeaturedRow({ heading, articles }: { heading: string; articles: ArticleSummary[] }) {
+  return (
+    <section className="border-t border-line mt-8 pt-5">
+      <SectionHeading>{heading}</SectionHeading>
+      <div className="grid sm:grid-cols-2 gap-x-16 gap-y-8">
+        {articles.map((article, index) => (
+          <div key={article.slug} className={index % 2 ? "relative sm:before:absolute sm:before:inset-y-0 sm:before:-left-8 sm:before:border-l sm:before:border-line" : ""}>
+            <StoryCard article={article} picture="top" showCategory sizes="(min-width: 1024px) 30vw, (min-width: 640px) 50vw, 100vw" />
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function RecentRail({ heading, articles }: Rail) {
+  return (
+    <section>
+      <SectionHeading>{heading}</SectionHeading>
+      <ul className="divide-y divide-line">
+        {articles.map((article, index) => (
+          <li key={article.slug} className="py-4 first:pt-0 last:pb-0">
+            <StoryCard article={article} size="small" picture={index < 2 ? "side" : "none"} showExcerpt={index >= 2} showCategory />
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+function SeriesBand({ heading, series }: NonNullable<Homepage["series"]>) {
+  return (
+    <section className="border-t-2 border-ink mt-12 pt-5">
+      <SectionHeading>{heading}</SectionHeading>
+      <div className="grid lg:grid-cols-12 gap-8">
+        <Link to={series.path} className="group lg:col-span-8 grid sm:grid-cols-2 gap-6">
+          {series.image && (
+            <div className="overflow-hidden bg-placeholder aspect-[3/2] self-start">
+              <CmsImage image={series.image} sizes="(min-width: 1024px) 33vw, 100vw" className="w-full h-full object-cover" />
+            </div>
+          )}
+          <div>
+            <h3 className="font-serif font-semibold text-ink text-3xl leading-[1.08] tracking-[-0.015em] text-balance transition-colors duration-150 group-hover:text-muted">
+              {series.title}
+            </h3>
+            <p className="font-serif text-muted text-base leading-snug mt-3 line-clamp-5">{series.description}</p>
+          </div>
+        </Link>
+        <ol className="lg:col-span-4 lg:border-l lg:border-line lg:pl-8 divide-y divide-line self-start">
+          {series.parts.map((part, index) => (
+            <li key={part.slug}>
+              <Link to={`${series.path}/${part.slug}`} className="group flex items-baseline gap-4 py-3.5">
+                <span aria-hidden="true" className="font-serif text-accent text-lg leading-none">{index + 1}</span>
+                <span>
+                  <span className="font-serif font-semibold text-ink text-[1.0625rem] leading-snug block transition-colors duration-150 group-hover:text-muted">{part.title}</span>
+                  <span className="text-faint text-xs font-sans">
+                    {part.status === "coming_soon" ? "Coming soon" : byline(part, { author: false })}
+                  </span>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}
+
+function CategoryColumns({ heading, groups }: NonNullable<Homepage["sections"]>) {
+  return (
+    <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-10 mt-12">
+      {groups.map(({ category, articles }) => (
+        <section key={category.slug} className="border-t-2 border-ink pt-4">
+          <h2 className="text-[13px] font-bold font-sans mb-4">
+            <Link to={`/categories/${category.slug}`} className="text-ink hover:text-accent transition-colors duration-150">
+              <span className="sr-only">{heading} </span>
+              {category.name} <span aria-hidden="true">&rsaquo;</span>
+            </Link>
+          </h2>
+          <ul className="divide-y divide-line">
+            {articles.map((article, index) => (
+              <li key={article.slug} className="py-4 first:pt-0 last:pb-0">
+                <StoryCard article={article} size="small" picture={index === 0 ? "top" : "none"} showExcerpt={false} sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" />
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+  );
 }
 
 export default function Home() {
-  const trilogy = series[0];
-  const trilogyArticles = trilogy.articleIds
-    .map((id) => articles.find((a) => a.id === id))
-    .filter(Boolean) as typeof articles;
-
-  const heroRef = useRef<HTMLElement>(null);
-  const imgRef = useRef<HTMLImageElement>(null);
-
-  useEffect(() => {
-    const img = imgRef.current;
-    if (!img) return;
-    let ticking = false;
-    function onScroll() {
-      if (!ticking) {
-        requestAnimationFrame(() => {
-          const scrollY = window.scrollY;
-          // Move image at 40% of scroll speed — creates depth without disorientation
-          img!.style.transform = `translateY(${scrollY * 0.4}px) scale(1.1)`;
-          ticking = false;
-        });
-        ticking = true;
-      }
-    }
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  const featured = seedArticles.filter((a) => a.featured);
-  const recent = [...seedArticles]
-    .sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime())
-    .slice(0, 5);
+  const { hero, featured, recent, series, sections } = useLoaderData<Homepage>();
+  const { name } = useSite();
+  usePageTitle();
+  const hasMain = hero || featured;
 
   return (
-    <div className="bg-[#F7F4EE]">
-      {/* ── HERO: Trilogy ── */}
-      <section
-        ref={heroRef}
-        className="relative overflow-hidden bg-[#1C1915]"
-        style={{ minHeight: "92vh" }}
-      >
-        {/* Full-bleed parallax underlay */}
-        <img
-          ref={imgRef}
-          src={trilogy.heroImage}
-          alt=""
-          aria-hidden="true"
-          className="absolute inset-0 w-full h-full object-cover will-change-transform"
-          style={{ transform: "translateY(0px) scale(1.1)" }}
-        />
-        {/* Gradient overlay — heavier at bottom for legibility */}
-        <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-black/40 to-black/80" />
-
-        {/* Content */}
-        <div className="relative z-10 h-full flex flex-col justify-end max-w-[1440px] mx-auto px-6 md:px-12 lg:px-20 pb-14 md:pb-20 pt-32">
-          <div className="max-w-3xl">
-            <span className="inline-block border border-[#B85725] text-[#B85725] text-[10px] tracking-[0.25em] uppercase px-3 py-1 font-sans mb-6
-              opacity-0 animate-[fadeUp_0.8s_cubic-bezier(.4,0,.2,1)_0.5s_forwards]">
-              Featured Series
-            </span>
-
-            <Link to="/manona-trilogy" className="group block">
-              <h1
-                className="text-[#F7F4EE] text-4xl md:text-6xl lg:text-7xl leading-[1.04] mb-6 transition-colors duration-300 group-hover:text-[#E8C4A8]
-                  opacity-0 animate-[fadeUp_0.9s_cubic-bezier(.4,0,.2,1)_0.65s_forwards]"
-                style={{ fontFamily: '"DM Serif Display", Georgia, serif', WebkitTextStroke: '0.5px rgba(0,0,0,0.4)', textShadow: '0 1px 3px rgba(0,0,0,0.6), 0 4px 16px rgba(0,0,0,0.3)' }}
-              >
-                {trilogy.title}
-              </h1>
-            </Link>
-
-            <p className="text-[#C8C0B4] text-base md:text-lg leading-relaxed mb-10 max-w-2xl
-              opacity-0 animate-[fadeUp_0.9s_cubic-bezier(.4,0,.2,1)_0.8s_forwards] font-sans [text-shadow:0_1px_4px_rgba(0,0,0,0.5)]">
-              {trilogy.description.slice(0, 220)}&hellip;
-            </p>
-
-            {/* Trilogy index */}
-            <div className="border-t border-white/20 pt-7 flex flex-col gap-4 mb-10">
-              {trilogyArticles.map((article, i) => (
-                <Link key={article.id} to={`/manona-trilogy/${article.slug}`} aria-label={`Read ${article.title}`} className="group/item relative z-10 flex cursor-pointer items-start gap-4">
-                  <span className="flex-shrink-0 text-[#B85725] text-sm font-sans font-medium" style={{ minWidth: 24 }}>
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <div>
-                    <h4 className="text-[#F7F4EE] text-sm font-sans font-medium leading-snug transition-[color,transform] duration-200 group-hover/item:text-[#B85725] group-hover/item:translate-y-[3px]">
-                      {article.title}
-                    </h4>
-                    <p className="text-white/40 text-xs mt-0.5 font-sans">
-                      {article.status === "coming-soon" ? "Coming Soon" : "Released · Read Now"}
-                    </p>
-                  </div>
-                </Link>
-              ))}
-            </div>
-
-            <Link
-              to="/manona-trilogy"
-              className="inline-flex items-center gap-2 text-sm text-[#F7F4EE] border border-white/40 px-5 py-3
-                hover:bg-[#F7F4EE] hover:text-[#1C1915] hover:border-[#F7F4EE] transition-all duration-300 self-start font-sans
-                opacity-0 animate-[fadeUp_0.9s_cubic-bezier(.4,0,.2,1)_1.1s_forwards]"
-            >
-              Enter the Series
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M5 12h14M12 5l7 7-7 7"/>
-              </svg>
-            </Link>
+    <div className="page-container py-6 lg:py-8">
+      {!hero && <h1 className="sr-only">{name}</h1>}
+      <div className="grid lg:grid-cols-12 gap-y-10">
+        {hasMain && (
+          <div className={recent ? "lg:col-span-9 lg:pr-8 lg:border-r lg:border-line" : "lg:col-span-12"}>
+            {hero && <Lead hero={hero} />}
+            {featured && <FeaturedRow {...featured} />}
           </div>
-        </div>
-      </section>
-
-      <div className="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-20">
-        <div className="border-t border-[#DDD8CE]" />
+        )}
+        {recent && (
+          <aside className={hasMain ? "lg:col-span-3 lg:pl-8 border-t border-line pt-5 lg:border-t-0 lg:pt-0" : "lg:col-span-12"}>
+            <RecentRail {...recent} />
+          </aside>
+        )}
       </div>
-
-
-      {/* ── FEATURED ARTICLES ── */}
-      {featured.length > 0 && (
-        <section className="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-20 py-16 md:py-20">
-          <div className="flex items-baseline justify-between mb-10">
-            <h2 className="text-xs tracking-[0.2em] uppercase text-[#6B6257] font-sans">Featured</h2>
-            <Link to="/articles" className="text-xs text-[#B85725] hover:underline font-sans">All articles →</Link>
-          </div>
-          <div className="grid md:grid-cols-2 gap-12 md:gap-16">
-            {featured.slice(0, 2).map((article) => (
-              <Link key={article.id} to={`/articles/${article.slug}`} className="group block">
-                {article.image && (
-                  <div className="overflow-hidden bg-[#DDD8CE] mb-5" style={{ aspectRatio: "16/9" }}>
-                    <img src={article.image} alt={article.title} loading="lazy"
-                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
-                  </div>
-                )}
-                <p className="text-[#B85725] text-xs tracking-[0.15em] uppercase mb-2 font-sans">{article.category}</p>
-                <h2 className="text-3xl md:text-4xl leading-tight mb-3 transition-colors duration-200 group-hover:text-[#B85725]"
-                  style={{ fontFamily: '"DM Serif Display", Georgia, serif' }}>
-                  {article.title}
-                </h2>
-                <p className="text-[#6B6257] text-base leading-relaxed mb-3 font-sans line-clamp-2">{article.excerpt}</p>
-                <p className="text-[#9C9589] text-xs font-sans">{article.author} &mdash; {formatDate(article.publishedAt)}</p>
-              </Link>
-            ))}
-          </div>
-        </section>
-      )}
-
-      <div className="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-20">
-        <div className="border-t border-[#DDD8CE]" />
-      </div>
-
-      {/* ── RECENT ── */}
-      <section className="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-20 py-16 md:py-20">
-        <div className="flex items-baseline justify-between mb-10">
-          <h2 className="text-xs tracking-[0.2em] uppercase text-[#6B6257] font-sans">Recent</h2>
-        </div>
-        <div className="flex flex-col gap-0">
-          {recent.map((article, i) => (
-            <div key={article.id} className={i > 0 ? "border-t border-[#DDD8CE]" : ""}>
-              <Link to={`/articles/${article.slug}`}
-                className="group grid md:grid-cols-[1fr_200px] gap-6 items-center py-8"
-              >
-                <div>
-                  <p className="text-[#B85725] text-[10px] tracking-[0.15em] uppercase mb-2 font-sans">{article.category}</p>
-                  <h3 className="text-xl md:text-2xl leading-snug mb-2 transition-colors duration-200 group-hover:text-[#B85725]"
-                    style={{ fontFamily: '"DM Serif Display", Georgia, serif' }}>
-                    {article.title}
-                  </h3>
-                  <p className="text-[#6B6257] text-sm leading-relaxed mb-3 font-sans line-clamp-2">{article.excerpt}</p>
-                  <p className="text-[#9C9589] text-xs font-sans">
-                    {article.author} &mdash; {formatDate(article.publishedAt)} &mdash; {article.readingTime}
-                  </p>
-                </div>
-                {article.image && (
-                  <div className="hidden md:block overflow-hidden bg-[#DDD8CE]" style={{ aspectRatio: "4/3" }}>
-                    <img src={article.image} alt={article.title} loading="lazy"
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]" />
-                  </div>
-                )}
-              </Link>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* ── CATEGORIES ── */}
-      <section className="bg-[#1C1915] py-16 md:py-20">
-        <div className="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-20">
-          <p className="text-[#9C9589] text-xs tracking-[0.2em] uppercase mb-10 font-sans">Explore by Category</p>
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-px bg-[#2E2B27]">
-            {getCategories().map((cat) => (
-              <Link key={cat.id} to={`/categories/${cat.slug}`}
-                className="group bg-[#1C1915] px-5 py-8 hover:bg-[#B85725] active:translate-x-[3px] active:translate-y-[3px] transition-all duration-150">
-                <h3 className="text-[#F7F4EE] text-lg leading-tight mb-2 transition-colors duration-300"
-                  style={{ fontFamily: '"DM Serif Display", Georgia, serif' }}>{cat.label}</h3>
-                <p className="text-[#6B6257] text-xs leading-snug group-hover:text-[#F7F4EE]/70 transition-colors duration-300 font-sans">
-                  &rarr;
-                </p>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
+      {series && <SeriesBand {...series} />}
+      {sections && <CategoryColumns {...sections} />}
     </div>
   );
 }

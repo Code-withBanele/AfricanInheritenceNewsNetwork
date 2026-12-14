@@ -1,217 +1,185 @@
-import { useState, useEffect } from "react";
-import { Link, NavLink, useNavigate } from "react-router";
-import logoImg from "@/imports/Frame1/f9eb0c431aeee7540324fcfe5f4dba822951b059.png";
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import { Link, NavLink, useLocation, useNavigate } from "react-router";
+import { formatDay } from "@/lib/format";
+import { useSite } from "@/lib/hooks";
+import DisplayPreferences, { useDisplayPreferences } from "./DisplayPreferences";
+import NavigationItem from "./NavigationItem";
+import SiteLogo from "./SiteLogo";
 
-type Theme = "light" | "dark";
-type TextSize = "small" | "medium" | "large";
+type Panel = "menu" | "search" | null;
+
+const iconButton = "w-9 h-9 grid place-items-center text-ink hover:text-accent transition-colors duration-150";
+const barLink = (isActive: boolean) =>
+  `block whitespace-nowrap py-2.5 text-[13px] font-medium font-sans border-b-2 -mb-px transition-colors duration-150 ${
+    isActive ? "border-ink text-ink" : "border-transparent text-ink hover:text-accent"
+  }`;
+
+function Icon({ name }: { name: "menu" | "close" | "search" }) {
+  const paths = { menu: "M3 6h18M3 12h18M3 18h18", close: "M6 6l12 12M18 6 6 18", search: "m21 21-4.35-4.35M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z" };
+  return (
+    <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+      <path d={paths[name]} />
+    </svg>
+  );
+}
+
+function SearchForm({ onDone }: { onDone: () => void }) {
+  const navigate = useNavigate();
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const query = String(new FormData(event.currentTarget).get("q") ?? "").trim();
+    if (!query) return;
+    void navigate(`/search?q=${encodeURIComponent(query)}`);
+    onDone();
+  }
+  return (
+    <form role="search" onSubmit={handleSubmit} className="page-container flex items-center gap-3 py-4">
+      <input
+        autoFocus
+        type="search"
+        name="q"
+        maxLength={100}
+        aria-label="Search the archive"
+        placeholder="Search articles, topics, people…"
+        className="font-serif min-w-0 flex-1 bg-transparent border-b border-ink py-2 text-xl text-ink placeholder:text-muted outline-none"
+      />
+      <button type="submit" className="bg-ink text-paper text-sm font-medium font-sans px-5 py-2.5 hover:bg-accent transition-colors duration-150">
+        Search
+      </button>
+    </form>
+  );
+}
+
+function MobileMenu({ onNavigate, preferences }: { onNavigate: () => void; preferences: ReturnType<typeof useDisplayPreferences> }) {
+  const { navigation, categories } = useSite();
+  const rowClass = "block py-3 text-base font-sans text-ink hover:text-accent";
+  return (
+    <div className="page-container max-h-[calc(100dvh-3.5rem)] overflow-y-auto py-4">
+      <nav aria-label="Main">
+        <ul className="divide-y divide-line">
+          {navigation.header.map((link) => (
+            <li key={link.url}><NavigationItem link={link} onClick={onNavigate} className={() => `${rowClass} font-semibold`} /></li>
+          ))}
+        </ul>
+        <h2 className="text-muted text-xs font-sans mt-6 mb-1">Sections</h2>
+        <ul className="grid grid-cols-2 gap-x-6">
+          {categories.map((category) => (
+            <li key={category.slug} className="border-t border-line">
+              <Link to={`/categories/${category.slug}`} onClick={onNavigate} className={rowClass}>{category.name}</Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <div className="border-t border-line mt-4 pt-4"><DisplayPreferences {...preferences} /></div>
+    </div>
+  );
+}
 
 export default function Nav() {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const [searchOpen, setSearchOpen] = useState(false);
-  const [searchQuery, setSearchQuery] = useState("");
-  const [theme, setTheme] = useState<Theme>(() =>
-    localStorage.getItem("ahnn-theme") === "dark" ? "dark" : "light"
-  );
-  const [textSize, setTextSize] = useState<TextSize>(() => {
-    const saved = localStorage.getItem("ahnn-text-size");
-    return saved === "small" || saved === "large" ? saved : "medium";
-  });
-  const navigate = useNavigate();
+  const { name, navigation, categories } = useSite();
+  const { pathname } = useLocation();
+  const preferences = useDisplayPreferences();
+  const [panel, setPanel] = useState<Panel>(null);
+  const opener = useRef<HTMLButtonElement>(null);
+  const isHome = pathname === "/";
+  const close = () => setPanel(null);
+  const toggle = (next: Panel) => setPanel((current) => (current === next ? null : next));
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    if (!panel) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      setPanel(null);
+      opener.current?.focus();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [panel]);
 
-  useEffect(() => {
-    document.documentElement.dataset.theme = theme;
-    document.documentElement.dataset.textSize = textSize;
-    document.body.dataset.theme = theme;
-    document.body.dataset.textSize = textSize;
-    localStorage.setItem("ahnn-theme", theme);
-    localStorage.setItem("ahnn-text-size", textSize);
-  }, [theme, textSize]);
-
-  function handleSearch(e: React.FormEvent) {
-    e.preventDefault();
-    if (searchQuery.trim()) {
-      navigate(`/search?q=${encodeURIComponent(searchQuery.trim())}`);
-      setSearchQuery("");
-      setSearchOpen(false);
-    }
-  }
-
-  const linkClass = ({ isActive }: { isActive: boolean }) =>
-    `text-sm tracking-wide transition-all duration-200 relative ${
-      isActive
-        ? "text-[#B85725]"
-        : "text-[#1C1915] hover:text-[#B85725]"
-    } after:absolute after:bottom-[-2px] after:left-0 after:h-[1px] after:bg-[#B85725] after:transition-all after:duration-300 ${
-      isActive ? "after:w-full" : "after:w-0 hover:after:w-full"
-    }`;
-
-  const preferenceControls = (
-    <div className="flex items-center gap-2 text-xs font-sans" aria-label="Display preferences">
-      <div className="flex items-center border border-[#DDD8CE]" role="group" aria-label="Text size">
-        {(["small", "medium", "large"] as TextSize[]).map((size) => (
-          <button
-            key={size}
-            type="button"
-            aria-pressed={textSize === size}
-            onClick={() => setTextSize(size)}
-            className={`min-w-7 px-1.5 py-1 transition-colors ${
-              textSize === size
-                ? "bg-[#1C1915] text-[#F7F4EE]"
-                : "text-[#6B6257] hover:text-[#B85725]"
-            }`}
-          >
-            {size === "small" ? "A-" : size === "large" ? "A+" : "A"}
-          </button>
-        ))}
-      </div>
-      <button
-        type="button"
-        onClick={() => setTheme(theme === "light" ? "dark" : "light")}
-        aria-label={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
-        className="w-8 h-8 border border-[#DDD8CE] text-[#6B6257] hover:text-[#B85725] transition-colors"
-      >
-        {theme === "light" ? "☾" : "☀"}
-      </button>
-    </div>
+  const searchButton = (
+    <button
+      type="button"
+      aria-label={panel === "search" ? "Close search" : "Search"}
+      aria-expanded={panel === "search"}
+      onClick={(event) => {
+        opener.current = event.currentTarget;
+        toggle("search");
+      }}
+      className={iconButton}
+    >
+      <Icon name={panel === "search" ? "close" : "search"} />
+    </button>
   );
 
   return (
     <>
-      <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          scrolled ? "bg-[#F7F4EE]/95 backdrop-blur-sm shadow-[0_2px_16px_0_rgba(28,25,21,0.10),0_1px_0_0_#DDD8CE]" : "bg-[#F7F4EE]"
-        }`}
-      >
-        <div className="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-20">
-          <div className="flex items-center justify-between h-16 md:h-20">
-            {/* Logo */}
-            <Link to="/" className="flex-shrink-0">
-              <img
-                src={logoImg}
-                alt="AHNN — African Heritage &amp; News Network"
-                className="h-12 md:h-14 w-auto object-contain"
-              />
-            </Link>
+      {/* Desktop masthead. Scrolls away, leaving the section bar. */}
+      <div className="hidden lg:block">
+        <div className="page-container grid grid-cols-[1fr_auto_1fr] items-center gap-8 py-5">
+          <div className="flex items-center gap-4">
+            <Link to="/" tabIndex={-1} aria-hidden="true"><SiteLogo className={isHome ? "h-14 w-auto max-w-none" : "h-11 w-auto max-w-none"} /></Link>
+            <p className="text-xs font-sans font-semibold text-ink leading-snug text-balance">{formatDay()}</p>
+          </div>
+          <Link
+            to="/"
+            className={`font-serif font-semibold tracking-[-0.025em] text-ink leading-none text-center ${isHome ? "text-[2.4rem] xl:text-[3.1rem]" : "text-3xl"}`}
+          >
+            {name}
+          </Link>
+          <div className="justify-self-end"><DisplayPreferences {...preferences} /></div>
+        </div>
+      </div>
 
-            {/* Desktop nav */}
-            <nav className="hidden md:flex items-center gap-8 lg:gap-10">
-              <NavLink to="/" end className={linkClass}>Home</NavLink>
-              <NavLink to="/articles" className={linkClass}>Articles</NavLink>
-              <NavLink to="/categories" className={linkClass}>Categories</NavLink>
-              <NavLink to="/about" className={linkClass}>About</NavLink>
-              {preferenceControls}
-              <button
-                onClick={() => setSearchOpen(true)}
-                aria-label="Search"
-                className="ml-2 text-[#6B6257] hover:text-[#B85725] transition-colors duration-200"
-              >
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-                  <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
-                </svg>
-              </button>
+      <header className="sticky top-0 z-50 bg-paper border-b border-line lg:border-t lg:border-b-ink">
+        {/* Mobile bar */}
+        <div className="lg:hidden flex items-center justify-between h-14 px-3">
+          <button
+            type="button"
+            aria-label={panel === "menu" ? "Close menu" : "Open menu"}
+            aria-expanded={panel === "menu"}
+            onClick={(event) => {
+              opener.current = event.currentTarget;
+              toggle("menu");
+            }}
+            className={iconButton}
+          >
+            <Icon name={panel === "menu" ? "close" : "menu"} />
+          </button>
+          <Link to="/" onClick={close} className="font-serif font-semibold tracking-[-0.02em] text-ink text-center leading-none text-[1.05rem] sm:text-2xl">
+            {name}
+          </Link>
+          {searchButton}
+        </div>
+
+        {/* Desktop section bar */}
+        <div className="hidden lg:block page-container">
+          <div className="flex items-center justify-between gap-6">
+            <nav aria-label="Main" className="min-w-0 overflow-x-auto">
+              <ul className="flex items-center gap-6">
+                {navigation.header.map((link) => (
+                  <li key={link.url}><NavigationItem link={link} className={barLink} /></li>
+                ))}
+                <li aria-hidden="true" className="h-4 border-l border-line" />
+                {categories.map((category) => (
+                  <li key={category.slug}>
+                    <NavLink to={`/categories/${category.slug}`} className={({ isActive }) => barLink(isActive)}>{category.name}</NavLink>
+                  </li>
+                ))}
+              </ul>
             </nav>
-
-            {/* Mobile controls */}
-            <div className="flex items-center gap-4 md:hidden">
-              <button
-                onClick={() => setSearchOpen(true)}
-                aria-label="Search"
-                className="text-[#6B6257] hover:text-[#B85725] transition-colors duration-200"
-              >
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-                  <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
-                </svg>
-              </button>
-              <button
-                onClick={() => setMenuOpen(!menuOpen)}
-                aria-label={menuOpen ? "Close menu" : "Open menu"}
-                className="text-[#1C1915] transition-colors duration-200"
-              >
-                {menuOpen ? (
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
-                    <path d="M18 6 6 18M6 6l12 12"/>
-                  </svg>
-                ) : (
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
-                    <path d="M3 12h18M3 6h18M3 18h18"/>
-                  </svg>
-                )}
-              </button>
-            </div>
+            {searchButton}
           </div>
         </div>
 
-        {/* Mobile menu */}
-        <div
-          className={`md:hidden overflow-hidden transition-all duration-300 ease-in-out border-t border-[#DDD8CE] ${
-            menuOpen ? "max-h-72 opacity-100" : "max-h-0 opacity-0"
-          }`}
-        >
-          <nav className="flex flex-col px-6 py-4 gap-0 bg-[#F7F4EE]">
-            {[
-              { to: "/", label: "Home", end: true },
-              { to: "/articles", label: "Articles" },
-              { to: "/categories", label: "Categories" },
-              { to: "/about", label: "About" },
-            ].map(({ to, label, end }) => (
-              <NavLink
-                key={to}
-                to={to}
-                end={end}
-                onClick={() => setMenuOpen(false)}
-                className={({ isActive }) =>
-                  `py-3 text-base border-b border-[#DDD8CE] last:border-0 transition-colors duration-200 ${
-                    isActive ? "text-[#B85725]" : "text-[#1C1915]"
-                  }`
-                }
-              >
-                {label}
-              </NavLink>
-            ))}
-            <div className="pt-4 mt-1 border-t border-[#DDD8CE]">
-              {preferenceControls}
-            </div>
-          </nav>
-        </div>
+        {panel && (
+          <div className="absolute inset-x-0 top-full bg-paper border-y border-line shadow-[0_12px_24px_-12px_rgba(0,0,0,0.25)]">
+            {panel === "search" ? <SearchForm onDone={close} /> : <div className="lg:hidden"><MobileMenu onNavigate={close} preferences={preferences} /></div>}
+          </div>
+        )}
       </header>
 
-      {/* Search overlay */}
-      {searchOpen && (
-        <div
-          className="fixed inset-0 z-50 bg-[#1C1915]/80 backdrop-blur-sm flex items-start justify-center pt-24 px-6 transition-opacity duration-200"
-          onClick={(e) => { if (e.target === e.currentTarget) setSearchOpen(false); }}
-        >
-          <div className="w-full max-w-2xl">
-            <form onSubmit={handleSearch} className="relative">
-              <input
-                autoFocus
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search articles, topics, people…"
-                className="w-full bg-[#F7F4EE] text-[#1C1915] placeholder-[#6B6257] text-xl md:text-2xl px-6 py-5 pr-16 outline-none font-[var(--font-serif)]"
-                style={{ fontFamily: '"DM Serif Display", Georgia, serif' }}
-              />
-              <button
-                type="submit"
-                className="absolute right-5 top-1/2 -translate-y-1/2 text-[#B85725]"
-                aria-label="Submit search"
-              >
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-                  <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
-                </svg>
-              </button>
-            </form>
-            <p className="text-[#6B6257] text-xs mt-3 px-1">Press Esc to close</p>
-          </div>
-        </div>
+      {isHome && (
+        <p className="lg:hidden page-container py-3 text-xs font-sans font-semibold text-ink border-b border-line">{formatDay()}</p>
       )}
     </>
   );

@@ -1,142 +1,145 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600&display=swap');
 @import 'tailwindcss';
 
-@font-face {
-  font-family: "Inter:Regular";
-  src: url("https://static.figma.com/font/Inter_1") format("woff2");
-  font-style: normal;
-  font-weight: 400;
+/*
+ * Theme. The --ahnn-* values below are the defaults. The active theme chosen in
+ * the CMS replaces them (see server/theme.ts), so components only ever use the
+ * named colours: paper, surface, ink, muted, line, accent, inverse and so on.
+ */
+:root {
+  --ahnn-background: #FFFFFF;
+  --ahnn-surface: #F7F6F3;
+  --ahnn-text: #121212;
+  --ahnn-muted: #595959;
+  --ahnn-border: #DEDEDB;
+  --ahnn-accent: #A5431C;
+  --ahnn-inverse: #121212;
+  --ahnn-font-heading: "Newsreader", Georgia, serif;
+  --ahnn-font-story: "Newsreader", Georgia, serif;
+  --ahnn-font-body: "Inter", system-ui, sans-serif;
+
+  /* Derived, so editors only choose seven colours per mode. */
+  --ahnn-raised: #FFFFFF;
+  --ahnn-placeholder: var(--ahnn-border);
+  --ahnn-soft: color-mix(in srgb, var(--ahnn-text) 79%, var(--ahnn-background));
+  --ahnn-faint: color-mix(in srgb, var(--ahnn-muted) 90%, var(--ahnn-background));
+  --ahnn-on-inverse: #F7F4EE;
+  --ahnn-on-inverse-soft: #C8C0B4;
+  --ahnn-on-inverse-faint: #9C9589;
+  --ahnn-inverse-line: color-mix(in srgb, var(--ahnn-inverse) 88%, white);
+}
+
+:root[data-theme="dark"] {
+  --ahnn-background: #121212;
+  --ahnn-surface: #1D1D1C;
+  --ahnn-text: #F3F2EF;
+  --ahnn-muted: #B3B1AC;
+  --ahnn-border: #3A3937;
+  --ahnn-accent: #E58255;
+  --ahnn-inverse: #000000;
+  --ahnn-raised: var(--ahnn-surface);
+  --ahnn-placeholder: var(--ahnn-surface);
+  --ahnn-soft: var(--ahnn-text);
+  --ahnn-faint: var(--ahnn-muted);
 }
 
 @theme inline {
-  --color-background: #F7F4EE;
-  --color-foreground: #1C1915;
-  --color-card: #EFECE4;
-  --color-card-foreground: #1C1915;
-  --color-primary: #B85725;
-  --color-primary-foreground: #F7F4EE;
-  --color-secondary: #E8E2D6;
-  --color-secondary-foreground: #1C1915;
-  --color-muted: #DDD8CE;
-  --color-muted-foreground: #6B6257;
-  --color-accent: #B85725;
-  --color-accent-foreground: #F7F4EE;
-  --color-border: #DDD8CE;
-  --color-ring: #B85725;
-  --font-serif: "DM Serif Display", Georgia, serif;
-  --font-sans: "Inter", system-ui, sans-serif;
+  --color-paper: var(--ahnn-background);
+  --color-surface: var(--ahnn-surface);
+  --color-raised: var(--ahnn-raised);
+  --color-placeholder: var(--ahnn-placeholder);
+  --color-ink: var(--ahnn-text);
+  --color-soft: var(--ahnn-soft);
+  --color-muted: var(--ahnn-muted);
+  --color-faint: var(--ahnn-faint);
+  --color-line: var(--ahnn-border);
+  --color-accent: var(--ahnn-accent);
+  --color-inverse: var(--ahnn-inverse);
+  --color-inverse-line: var(--ahnn-inverse-line);
+  --color-on-inverse: var(--ahnn-on-inverse);
+  --color-on-inverse-soft: var(--ahnn-on-inverse-soft);
+  --color-on-inverse-faint: var(--ahnn-on-inverse-faint);
+  --font-serif: var(--ahnn-font-heading);
+  --font-sans: var(--ahnn-font-body);
+  --font-story: var(--ahnn-font-story);
+}
+
+/* One page width for the whole site, so columns and rules line up. */
+@utility page-container {
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+
+  @media (width >= 48rem) {
+    padding-inline: 2rem;
+  }
 }
 
 html, body, #root {
   height: 100%;
 }
 
-* {
-  box-sizing: border-box;
-}
-
 body {
-  background-color: #F7F4EE;
-  color: #1C1915;
-  font-family: "Inter", system-ui, sans-serif;
+  background-color: var(--ahnn-background);
+  color: var(--ahnn-text);
+  font-family: var(--ahnn-font-body);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-html[data-text-size="small"] {
-  font-size: 93.75%;
+/* Some headline fonts have one weight, so never let the browser fake a bold. */
+h1, h2, h3, h4, h5, h6 {
+  font-synthesis: none;
 }
 
-html[data-text-size="large"] {
-  font-size: 112.5%;
-}
+html[data-text-size="small"] { font-size: 93.75%; }
+html[data-text-size="large"] { font-size: 112.5%; }
 
-html[data-theme="dark"] body {
-  background-color: #171513;
-  color: #F7F4EE;
-}
-
-html[data-theme="dark"] .bg-\[\#F7F4EE\] {
-  background-color: #171513;
-}
-
-html[data-theme="dark"] .bg-\[\#F7F4EE\]\/95 {
-  background-color: rgb(23 21 19 / 95%);
-}
-
-html[data-theme="dark"] .bg-\[\#EFECE4\] {
-  background-color: #24211e;
-}
-
-html[data-theme="dark"] .bg-\[\#DDD8CE\],
-html[data-theme="dark"] .bg-white {
-  background-color: #2b2723;
-}
-
-html[data-theme="dark"] .text-\[\#1C1915\],
-html[data-theme="dark"] .text-\[\#4A4540\] {
-  color: #F7F4EE;
-}
-
-html[data-theme="dark"] .text-\[\#6B6257\],
-html[data-theme="dark"] .text-\[\#9C9589\],
-html[data-theme="dark"] .text-\[\#C8C0B4\] {
-  color: #BDB4A8;
-}
-
-html[data-theme="dark"] .border-\[\#DDD8CE\],
-html[data-theme="dark"] .border-\[\#2E2B27\],
-html[data-theme="dark"] .border-\[\#3A3630\] {
-  border-color: #4a433c;
-}
-
-html[data-theme="dark"] .bg-\[\#1C1915\] {
-  background-color: #0e0d0c;
-}
-
-html[data-theme="dark"] .text-\[\#F7F4EE\] {
-  color: #F7F4EE;
-}
-
-html[data-theme="dark"] input,
-html[data-theme="dark"] textarea,
-html[data-theme="dark"] select {
-  background-color: #24211e;
-  color: #F7F4EE;
-}
-
-html[data-theme="dark"] .editorial-link {
-  background-image: linear-gradient(#F7F4EE, #F7F4EE);
+:focus-visible {
+  outline: 2px solid var(--ahnn-accent);
+  outline-offset: 3px;
 }
 
 /* Page-load animations */
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to   { opacity: 1; }
-}
 @keyframes fadeUp {
   from { opacity: 0; transform: translateY(18px); }
   to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes loading {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(0.85); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 /* Hide scrollbar but allow scroll */
 ::-webkit-scrollbar { width: 0; background: transparent; }
 
-/* Selection */
 ::selection {
-  background: #B85725;
-  color: #F7F4EE;
+  background: var(--ahnn-accent);
+  color: var(--ahnn-on-inverse);
 }
 
-/* Editorial link underline */
-.editorial-link {
-  text-decoration: none;
-  background-image: linear-gradient(#1C1915, #1C1915);
-  background-size: 0 1px;
-  background-position: 0 100%;
-  background-repeat: no-repeat;
-  transition: background-size 0.3s ease;
+/* Links and emphasis inside story text */
+.rich-text a {
+  color: var(--ahnn-accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
 }
-.editorial-link:hover {
-  background-size: 100% 1px;
+.rich-text a:hover { text-decoration-thickness: 2px; }
+.rich-text mark {
+  background: color-mix(in srgb, var(--ahnn-accent) 22%, transparent);
+  color: inherit;
+}
+
+/* Images hosted on other sites can vanish: close the gap instead of showing a broken picture. */
+.bg-placeholder:has(> img[data-failed]) {
+  display: none;
 }

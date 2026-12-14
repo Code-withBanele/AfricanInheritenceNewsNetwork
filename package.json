@@ -1,5 +1,5 @@
 {
-  "name": "figma-make-app",
+  "name": "ahnn-website",
   "private": true,
   "version": "1.0.0",
   "type": "module",
@@ -7,9 +7,17 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "format": "oxfmt"
+    "format": "oxfmt",
+    "build:node": "vite build && esbuild server/node.ts --bundle --platform=node --format=esm --target=node22 --outfile=build-server/node.mjs",
+    "build:vercel": "vite build && node scripts/build-vercel.mjs",
+    "start": "node build-server/node.mjs",
+    "deploy:cloudflare": "vite build && wrangler deploy",
+    "typecheck": "tsc",
+    "test": "esbuild server/tests/*.test.ts --bundle --platform=node --format=esm --outdir=build-server/tests --log-level=error && node --test \"build-server/tests/*.test.js\""
   },
   "dependencies": {
+    "@hono/node-server": "^2.1.11",
+    "hono": "^5.0.3",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "react-router": "^8.3.1"
@@ -20,9 +28,14 @@
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "@vitejs/plugin-react": "^6.0.0",
+    "esbuild": "^0.28.2",
     "oxfmt": "^0.2.0",
     "tailwindcss": "^4.0.0",
     "typescript": "^5.7.0",
-    "vite": "^8.0.5"
+    "vite": "^8.0.5",
+    "wrangler": "^4.173.1"
+  },
+  "engines": {
+    "node": ">=22.18"
   }
 }

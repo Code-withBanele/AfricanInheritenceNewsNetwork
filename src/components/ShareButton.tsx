@@ -32,7 +32,7 @@ export default function ShareButton({ title, text }: ShareButtonProps) {
   return (
     <button
       onClick={handleShare}
-      className="flex items-center gap-1.5 text-xs text-[#6B6257] hover:text-[#B85725] transition-colors duration-200 font-sans"
+      className="flex items-center gap-1.5 text-xs text-muted hover:text-accent transition-colors duration-200 font-sans"
     >
       {copied ? (
         <>

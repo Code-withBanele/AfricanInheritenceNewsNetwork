@@ -1,84 +1,62 @@
-import type { ContentBlock } from "@/types/article";
+import type { Block, ListItem } from "@/types/api";
+import CmsImage from "./CmsImage";
 
-export default function ArticleContent({ blocks }: { blocks: ContentBlock[] }) {
+// All `html` here has been rebuilt from an allow-list by the API (server/blocks.ts).
+const html = (value: string) => ({ dangerouslySetInnerHTML: { __html: value } });
+
+function List({ ordered, items }: { ordered: boolean; items: ListItem[] }) {
+  const Tag = ordered ? "ol" : "ul";
   return (
-    <div className="flex flex-col gap-6">
-      {blocks.map((block, i) => {
-        if (typeof block === "string") {
-          return (
-            <p key={i} className="text-[#1C1915] text-lg leading-[1.85] font-sans">
-              {block}
-            </p>
-          );
-        }
+    <Tag className={`${ordered ? "list-decimal" : "list-disc"} pl-6 flex flex-col gap-2 font-story text-ink text-[1.1875rem] leading-[1.65] marker:text-accent`}>
+      {items.map((item, index) => (
+        <li key={index}>
+          <span {...html(item.html)} />
+          {item.items.length > 0 && <List ordered={ordered} items={item.items} />}
+        </li>
+      ))}
+    </Tag>
+  );
+}
 
-        if (block.type === "heading2") {
-          return (
-            <h2
-              key={i}
-              className="text-2xl md:text-3xl leading-snug mt-6 mb-2"
-              style={{ fontFamily: '"DM Serif Display", Georgia, serif' }}
-            >
-              {block.value}
-            </h2>
-          );
-        }
+function ContentBlock({ block }: { block: Block }) {
+  switch (block.type) {
+    case "paragraph":
+      return <p className="font-story text-ink text-[1.1875rem] leading-[1.65]" {...html(block.html)} />;
+    case "heading": {
+      const Tag = `h${block.level}` as const;
+      return <Tag className="font-serif font-semibold tracking-[-0.01em] text-2xl leading-snug mt-6" {...html(block.html)} />;
+    }
+    case "image":
+      return (
+        <figure className="my-4">
+          <div className="overflow-hidden bg-placeholder">
+            <CmsImage image={block.image} sizes="(min-width: 640px) 608px, 100vw" className="w-full object-cover" />
+          </div>
+          {block.captionHtml && (
+            <figcaption className="text-muted text-[13px] mt-2 font-sans leading-relaxed" {...html(block.captionHtml)} />
+          )}
+        </figure>
+      );
+    case "quote":
+      return (
+        <figure className="border-l-2 border-ink pl-6 my-4">
+          <blockquote className="font-serif text-2xl leading-snug text-ink">
+            &ldquo;<span {...html(block.html)} />&rdquo;
+          </blockquote>
+          {block.captionHtml && <figcaption className="text-muted text-sm mt-4 font-sans" {...html(block.captionHtml)} />}
+        </figure>
+      );
+    case "list":
+      return <List ordered={block.ordered} items={block.items} />;
+    case "divider":
+      return <hr className="border-line my-6 w-24 mx-auto" />;
+  }
+}
 
-        if (block.type === "heading") {
-          const Tag = `h${block.level}` as "h1" | "h2" | "h3" | "h4" | "h5" | "h6";
-          return (
-            <Tag
-              key={i}
-              className="text-2xl md:text-3xl leading-snug mt-6 mb-2"
-              style={{ fontFamily: '"DM Serif Display", Georgia, serif' }}
-            >
-              {block.content}
-            </Tag>
-          );
-        }
-
-        if (block.type === "paragraph") {
-          return (
-            <p key={i} className="text-[#1C1915] text-lg leading-[1.85] font-sans">
-              {block.content}
-            </p>
-          );
-        }
-
-        if (block.type === "image" && block.value) {
-          return (
-            <figure key={i} className="my-4">
-              <div className="overflow-hidden bg-[#DDD8CE]">
-                <img
-                  src={block.value}
-                  alt={block.alt || ""}
-                  loading="lazy"
-                  className="w-full object-cover"
-                />
-              </div>
-              {block.caption && (
-                <figcaption className="text-[#9C9589] text-xs mt-2 font-sans leading-relaxed">
-                  {block.caption}
-                </figcaption>
-              )}
-            </figure>
-          );
-        }
-
-        if (block.type === "blockquote") {
-          return (
-            <blockquote
-              key={i}
-              className="text-2xl md:text-3xl leading-snug text-[#1C1915] border-t border-b border-[#DDD8CE] py-8 my-4"
-              style={{ fontFamily: '"DM Serif Display", Georgia, serif', fontStyle: "italic" }}
-            >
-              &ldquo;{block.value}&rdquo;
-            </blockquote>
-          );
-        }
-
-        return null;
-      })}
+export default function ArticleContent({ blocks }: { blocks: Block[] }) {
+  return (
+    <div className="rich-text flex flex-col gap-6">
+      {blocks.map((block, index) => <ContentBlock key={index} block={block} />)}
     </div>
   );
 }

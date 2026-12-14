@@ -1,102 +1,84 @@
-import { Link } from "react-router";
-import { articles, getCategories } from "@/data/content";
-import { seedArticles } from "@/imports/articles";
+import type { ReactNode } from "react";
+import { Link, useLoaderData } from "react-router";
+import { usePageTitle, useSite } from "@/lib/hooks";
+import type { sitemapLoader } from "@/lib/loaders";
 
-const primaryPages = [
+const mainPages = [
   { to: "/", label: "Home", description: "Featured stories and the latest editorial work." },
   { to: "/articles", label: "All Articles", description: "The complete archive." },
   { to: "/categories", label: "Categories", description: "Browse the archive by subject." },
-  { to: "/manona-trilogy", label: "The Manona Trilogy", description: "A three-part editorial series on Dr Wele Cecil Manona." },
-  { to: "/about", label: "About AHNN", description: "About the African Heritage & News Network." },
   { to: "/search", label: "Search", description: "Search the archive." },
+  { to: "/feedback", label: "Feedback", description: "Share a correction, suggestion, or response." },
 ];
 
 export default function SitemapPage() {
+  const { articles, total, series, pages } = useLoaderData<typeof sitemapLoader>();
+  const { categories } = useSite();
+  usePageTitle("Sitemap");
+
   return (
-    <div className="bg-[#F7F4EE]">
-      <div className="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-20 pt-14 md:pt-20 pb-20">
-        <div className="max-w-3xl mb-16 md:mb-20">
-          <p className="text-[#B85725] text-xs tracking-[0.2em] uppercase mb-4 font-sans">Directory</p>
-          <h1 className="text-5xl md:text-6xl leading-tight mb-5" style={{ fontFamily: '"DM Serif Display", Georgia, serif' }}>
-            Sitemap
-          </h1>
-          <p className="text-[#6B6257] text-base leading-relaxed font-sans">
+    <div className="bg-paper">
+      <div className="page-container pt-8 md:pt-12 pb-20">
+        <header className="max-w-3xl mb-16 md:mb-20">
+          <p className="text-accent text-xs font-semibold mb-4 font-sans">Directory</p>
+          <h1 className="font-serif font-semibold tracking-[-0.02em] text-4xl md:text-5xl leading-tight mb-5">Sitemap</h1>
+          <p className="text-muted text-base leading-relaxed font-sans">
             A complete guide to the pages, series, categories, and articles published by AHNN.
           </p>
-        </div>
+        </header>
 
         <div className="grid lg:grid-cols-2 gap-x-20 gap-y-16 max-w-6xl">
-          <SitemapSection title="Pages">
-            {primaryPages.map((page) => (
-              <SitemapLink key={page.to} {...page} />
+          <Section title="Pages">
+            {mainPages.map((page) => <Entry key={page.to} {...page} />)}
+            {pages.map((page) => <Entry key={page.slug} to={`/${page.slug}`} label={page.title} />)}
+          </Section>
+          <Section title="Categories">
+            {categories.map((category) => (
+              <Entry key={category.slug} to={`/categories/${category.slug}`} label={category.name} description="View articles in this category." />
             ))}
-          </SitemapSection>
-
-          <SitemapSection title="Categories">
-            {getCategories().map((category) => (
-              <SitemapLink
-                key={category.id}
-                to={`/categories/${category.slug}`}
-                label={category.label}
-                description="View articles in this category."
-              />
-            ))}
-          </SitemapSection>
-
-          <SitemapSection title="The Manona Trilogy">
+          </Section>
+          {series.map((item) => (
+            <Section key={item.slug} title={item.title}>
+              {item.parts.map((part) => (
+                <Entry
+                  key={part.slug}
+                  to={`${item.path}/${part.slug}`}
+                  label={part.title}
+                  description={part.status === "coming_soon" ? "Coming Soon" : part.subtitle}
+                />
+              ))}
+            </Section>
+          ))}
+          <Section title="Archive">
             {articles.map((article) => (
-              <SitemapLink
-                key={article.id}
-                to={`/manona-trilogy/${article.slug}`}
-                label={article.title}
-                description={article.subtitle}
-              />
+              <Entry key={article.slug} to={article.path} label={article.title} description={article.category?.name} />
             ))}
-          </SitemapSection>
-
-          <SitemapSection title="Archive">
-            {seedArticles.map((article) => (
-              <SitemapLink
-                key={article.id}
-                to={`/articles/${article.slug}`}
-                label={article.title}
-                description={article.category}
-              />
-            ))}
-          </SitemapSection>
-
-          <SitemapSection title="Information">
-            <SitemapLink to="/privacy" label="Privacy Policy" description="How we handle information and privacy." />
-            <SitemapLink to="/feedback" label="Feedback" description="Share a correction, suggestion, or response." />
-          </SitemapSection>
+            {total > articles.length && <Entry to="/articles" label="Older articles" description="Continue in the archive." />}
+          </Section>
         </div>
       </div>
     </div>
   );
 }
 
-function SitemapSection({ title, children }: { title: string; children: React.ReactNode }) {
+function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section>
-      <h2 className="text-[#6B6257] text-xs tracking-[0.2em] uppercase mb-5 font-sans">{title}</h2>
-      <ul className="border-t border-[#DDD8CE]">
-        {children}
-      </ul>
+      <h2 className="text-muted text-xs font-semibold mb-5 font-sans">{title}</h2>
+      <ul className="border-t border-line">{children}</ul>
     </section>
   );
 }
 
-function SitemapLink({ to, label, description }: { to: string; label: string; description: string }) {
+function Entry({ to, label, description }: { to: string; label: string; description?: string }) {
   return (
-    <li className="border-b border-[#DDD8CE]">
+    <li className="border-b border-line">
       <Link to={to} className="group flex items-start justify-between gap-5 py-5">
         <span>
-          <span className="block text-[#1C1915] text-xl leading-snug transition-[color,transform] duration-200 group-hover:text-[#B85725] group-hover:translate-x-[3px]" style={{ fontFamily: '"DM Serif Display", Georgia, serif' }}>
-            {label}
-          </span>
-          <span className="block text-[#6B6257] text-sm leading-relaxed mt-1 font-sans">{description}</span>
+          <span className="font-serif block text-ink text-xl leading-snug transition-colors duration-200 group-hover:text-accent">{label}</span>
+          {description && <span className="block text-muted text-sm leading-relaxed mt-1 font-sans">{description}</span>}
         </span>
-        <span aria-hidden="true" className="mt-1 text-[#B85725] transition-transform duration-200 group-hover:translate-x-1">&#8599;</span>
+        <span aria-hidden="true" className="mt-1 text-accent transition-transform duration-200 group-hover:translate-x-1">&#8599;</span>
       </Link>
     </li>
   );

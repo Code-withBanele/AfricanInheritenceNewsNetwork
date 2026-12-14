@@ -3,6 +3,11 @@ dist/
 build/
 .cache/
 .env*
+!.env.example
+.dev.vars*
+.vercel/
+.wrangler/
+build-server/
 .vite/
 vite.config.*.timestamp-*
 *.tsbuildinfo

@@ -1,11 +1,13 @@
 import { Link } from "react-router";
+import { usePageTitle } from "@/lib/hooks";
 
 export default function NotFound() {
+  usePageTitle("Page not found");
   return (
-    <div className="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-20 py-24 text-center">
-      <h1 className="text-8xl mb-6 text-[#DDD8CE]" style={{ fontFamily: '"DM Serif Display", Georgia, serif' }}>404</h1>
-      <p className="text-[#6B6257] text-xl mb-8 font-sans">This page could not be found.</p>
-      <Link to="/" className="text-sm text-[#B85725] border border-[#B85725] px-6 py-3 hover:bg-[#B85725] hover:text-[#F7F4EE] transition-all duration-200 font-sans">
+    <div className="page-container py-24 text-center">
+      <h1 className="font-serif text-8xl mb-6 text-line">404</h1>
+      <p className="text-muted text-xl mb-8 font-sans">This page could not be found.</p>
+      <Link to="/" className="text-sm text-accent border border-accent px-6 py-3 hover:bg-accent hover:text-on-inverse transition-all duration-200 font-sans">
         Return Home
       </Link>
     </div>
